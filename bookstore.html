@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Book Store Billing System</title>
+
+<script>
+// Allow only numbers in price fields
+function onlyNumberKey(evt) {
+    var code = evt.which ? evt.which : evt.keyCode;
+    if (code > 31 && (code < 48 || code > 57))
+        return false;
+    return true;
+}
+
+// Press Enter on button to submit
+function keyPressBill(e) {
+    if (e.key === "Enter") {
+        document.getElementById("billForm").submit();
+    }
+}
+</script>
+
+<style>
+body {
+    font-family: Arial;
+    background-color: #f2f2f2;
+}
+
+.container {
+    width: 600px;
+    margin: auto;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px gray;
+}
+
+h2 {
+    text-align: center;
+}
+
+label {
+    display: inline-block;
+    width: 200px;
+}
+
+input[type=text] {
+    width: 200px;
+    padding: 5px;
+    margin: 5px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Book Store Billing System</h2>
+
+<form id="billForm" action="bill.php" method="post">
+
+<!-- Book 1 -->
+<label accesskey="A">Book 1 Name:</label>
+<input type="text" name="b1name" tabindex="1"><br>
+
+<label>Price:</label>
+<input type="text" name="b1price" tabindex="2"
+ onkeypress="return onlyNumberKey(event)"><br><br>
+
+<!-- Book 2 -->
+<label accesskey="B">Book 2 Name:</label>
+<input type="text" name="b2name" tabindex="3"><br>
+
+<label>Price:</label>
+<input type="text" name="b2price" tabindex="4"
+ onkeypress="return onlyNumberKey(event)"><br><br>
+
+<!-- Book 3 -->
+<label accesskey="C">Book 3 Name:</label>
+<input type="text" name="b3name" tabindex="5"><br>
+
+<label>Price:</label>
+<input type="text" name="b3price" tabindex="6"
+ onkeypress="return onlyNumberKey(event)"><br><br>
+
+<!-- Book 4 -->
+<label accesskey="D">Book 4 Name:</label>
+<input type="text" name="b4name" tabindex="7"><br>
+
+<label>Price:</label>
+<input type="text" name="b4price" tabindex="8"
+ onkeypress="return onlyNumberKey(event)"><br><br>
+
+<!-- Book 5 -->
+<label accesskey="E">Book 5 Name:</label>
+<input type="text" name="b5name" tabindex="9"><br>
+
+<label>Price:</label>
+<input type="text" name="b5price" tabindex="10"
+ onkeypress="return onlyNumberKey(event)"><br><br>
+
+<!-- Button -->
+<button type="submit"
+ tabindex="11"
+ accesskey="S"
+ onkeypress="keyPressBill(event)">
+ BILL AMOUNT
+</button>
+
+</form>
+
+</div>
+</body>
+</html>
